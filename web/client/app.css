@@ -265,6 +265,11 @@ button.avatar { cursor: pointer; appearance: none; }
   font: inherit;
   margin-bottom: 0.9rem;
 }
+.gate-card .ok { color: var(--ok); margin: 0.6rem 0 0; }
+.gate-card > button[type="submit"],
+.gate-card > .btn { width: 100%; }
+.gate-card > button[type="submit"] + button,
+.gate-card > .btn + .btn { margin-top: 0.5rem; }
 .gate-card button, .btn {
   appearance: none;
   border: 1px solid var(--line);

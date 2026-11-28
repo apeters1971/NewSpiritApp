@@ -23,7 +23,7 @@ make run
 1. Open the controller and sign in with `CONTROLLER_SECRET`.
 2. Add people (email + one-time password + role).
 3. Add dates and attach the roles that should see them.
-4. Members sign in with that email and password, then set their own password on first login.
+4. Members sign in with that email and password, then set their own password on first login. Forgotten passwords can be reset from the sign-in screen; a one-time password is mailed.
 
 HTTPS (needed for a real calendar feed and a reliable home-screen install):
 

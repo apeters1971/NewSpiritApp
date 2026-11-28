@@ -1,6 +1,17 @@
 (() => {
   const ENTRIES = [
     {
+      date: "2026-11-28",
+      items: {
+        de: [
+          "Auf der Anmeldeseite gibt es „Passwort vergessen“. Es kommt ein Einmal-Passwort per Mail, danach wählst du ein eigenes. iPhone und Android können das Passwort im Geräte-Passwort-Manager merken, wenn du das beim Anmelden bzw. Ändern erlaubst.",
+        ],
+        en: [
+          "The sign-in screen has Forgot password. You get a one-time password by mail, then choose your own. iPhone and Android can remember the password in the device password manager if you allow that when signing in or changing it.",
+        ],
+      },
+    },
+    {
       date: "2026-10-03",
       items: {
         de: [

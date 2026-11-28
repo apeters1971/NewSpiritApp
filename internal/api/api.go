@@ -76,6 +76,7 @@ func (s *Server) Handler() http.Handler {
 
 	mux.HandleFunc("GET /api/catalog", s.handleCatalog)
 	mux.HandleFunc("POST /api/login", s.handleLogin)
+	mux.HandleFunc("POST /api/password-reset", s.handlePasswordReset)
 	mux.HandleFunc("POST /api/logout", s.handleLogout)
 	mux.HandleFunc("GET /api/me", s.handleMe)
 	mux.HandleFunc("PATCH /api/me/password", s.handleMePassword)
@@ -242,7 +243,7 @@ func (s *Server) withPasswordGate(next http.Handler) http.Handler {
 func (s *Server) blocksUntilPasswordChange(r *http.Request) bool {
 	p := r.URL.Path
 	switch {
-	case strings.HasPrefix(p, "/api/controller"), strings.HasPrefix(p, "/api/vote/"), p == "/api/login", p == "/api/logout", p == "/api/catalog", p == "/api/me", p == "/api/me/password":
+	case strings.HasPrefix(p, "/api/controller"), strings.HasPrefix(p, "/api/vote/"), p == "/api/login", p == "/api/password-reset", p == "/api/logout", p == "/api/catalog", p == "/api/me", p == "/api/me/password":
 		return false
 	case strings.HasPrefix(p, "/api/"), strings.HasPrefix(p, "/ws/"):
 		return true

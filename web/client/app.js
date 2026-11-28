@@ -2913,7 +2913,21 @@ function showGate(which) {
   loginView.hidden = which !== "login";
   pwView.hidden = which !== "password";
   appView.hidden = which !== "app";
+  if (which === "password") {
+    const email = me?.email || document.getElementById("email").value || "";
+    document.getElementById("pw-username").value = email;
+  }
   if (which !== "app") showTab("home");
+}
+
+function rememberLogin(email, password) {
+  email = String(email || "").trim();
+  password = String(password || "");
+  if (!email || !password) return;
+  try {
+    if (!window.PasswordCredential || !navigator.credentials?.store) return;
+    navigator.credentials.store(new PasswordCredential({ id: email, password })).catch(() => {});
+  } catch {}
 }
 
 let newsTickerRun = 0;
@@ -3241,6 +3255,7 @@ document.getElementById("pw-form").addEventListener("submit", async (e) => {
       body: JSON.stringify({ password: next }),
     });
     me = data.user;
+    rememberLogin(me?.email || document.getElementById("pw-username").value, next);
     await enterApp();
   } catch (err) {
     showError(errEl, err.message);
@@ -3250,17 +3265,41 @@ document.getElementById("pw-form").addEventListener("submit", async (e) => {
 loginForm.addEventListener("submit", async (e) => {
   e.preventDefault();
   showError(loginError, "");
+  showError(document.getElementById("login-ok"), "");
+  const email = document.getElementById("email").value;
+  const password = document.getElementById("password").value;
   try {
     await api("/api/login", {
       method: "POST",
-      body: JSON.stringify({
-        email: document.getElementById("email").value,
-        password: document.getElementById("password").value,
-      }),
+      body: JSON.stringify({ email, password }),
     });
+    rememberLogin(email, password);
     await boot();
   } catch (err) {
     showError(loginError, err.message);
+  }
+});
+
+document.getElementById("btn-reset-password").addEventListener("click", async () => {
+  const email = document.getElementById("email").value.trim();
+  const errEl = document.getElementById("login-error");
+  const okEl = document.getElementById("login-ok");
+  showError(errEl, "");
+  showError(okEl, "");
+  if (!email) {
+    showError(errEl, I18N.t("resetPasswordNeedEmail"));
+    document.getElementById("email").focus();
+    return;
+  }
+  if (!confirm(I18N.t("resetPasswordConfirm").replace("{email}", email))) return;
+  try {
+    await api("/api/password-reset", {
+      method: "POST",
+      body: JSON.stringify({ email }),
+    });
+    showError(okEl, I18N.t("resetPasswordSent"));
+  } catch (err) {
+    showError(errEl, err.message);
   }
 });
 
